@@ -167,3 +167,49 @@ h3 { font-family: var(--body); font-weight: 700; letter-spacing: 0; } /* card he
 .gallery-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 16px; margin-top: 36px; } /* tiles that stack on phones */
 .tile { aspect-ratio: 1; border: 2px dashed rgba(255, 251, 244, 0.35); border-radius: var(--radius); display: grid; place-items: center; text-align: center; padding: 20px; color: var(--soft); background: var(--night-2); } /* an empty spot for a portfolio photo */
 .tile b { display: block; font-family: var(--head); font-weight: 400; font-size: 1.8rem; color: var(--white); margin-bottom: 6px; } /* tile label */
+
+/* ===== Skin City's own look: a flash sheet pinned to the shop wall ===== */
+.skincity { --flash: #E6D3A0; --jade: #1E6B52; --black: #000; background: var(--flash); } /* yellowed flash paper, traditional jade, true black */
+.skincity .site-footer { color: #3A3222; } /* footer text dark enough on the paper */
+
+/* Linework: every box gets a thick black outline and a hard shadow, no soft blur and no rounding */
+.skincity .artist-card, .skincity .review, .skincity .steps li, .skincity .fact { background: var(--flash); border: 3px solid var(--black); border-radius: 0; box-shadow: 6px 6px 0 var(--black); } /* framed like a piece of flash */
+.skincity .artist-card { box-shadow: 6px 6px 0 var(--accent); } /* artists get a red shadow */
+.skincity .review { box-shadow: 6px 6px 0 var(--jade); } /* reviews get a jade shadow */
+.skincity .artist-card:hover, .skincity .service-card:hover { transform: none; } /* no floaty hover lift on this site */
+.skincity .artist-card h3 { font-family: var(--head); font-size: 2.6rem; font-weight: 400; } /* artist names in the blackletter, big */
+
+/* Section labels in the shop's lettering instead of tiny spaced capitals */
+.skincity .eyebrow { font-family: var(--head); text-transform: none; letter-spacing: 0; font-size: 1.5rem; font-weight: 400; color: var(--accent); } /* label reads like a hand-lettered banner */
+.skincity .eyebrow-light { color: var(--accent-light); } /* mustard on the black wall */
+
+/* Buttons: squared off with a hard shadow that presses in when tapped */
+.skincity .btn { border-radius: 4px; border: 3px solid var(--black); box-shadow: 4px 4px 0 var(--black); } /* chunky flash-style button */
+.skincity .btn:hover { transform: none; } /* no hover jump */
+.skincity .btn:active { transform: translate(4px, 4px); box-shadow: 0 0 0 var(--black); } /* pushes down into its shadow when pressed */
+.skincity .btn-ghost { border-color: var(--white); box-shadow: 4px 4px 0 var(--accent); } /* outlined button on black gets a red shadow */
+.skincity .site-header .btn { box-shadow: 3px 3px 0 var(--accent-light); border-color: var(--black); } /* header call button pops on the dark bar */
+
+/* The work: flash pinned on the black wall, each piece slightly crooked */
+.skincity .tile { background: var(--flash); color: #3A3222; border: 3px solid var(--black); border-radius: 0; box-shadow: 6px 6px 0 var(--accent); } /* paper sheet on the wall */
+.skincity .tile b { color: var(--black); font-family: var(--head); font-size: 1.8rem; font-weight: 400; } /* style name lettered like flash */
+.skincity .tile:nth-child(odd) { transform: rotate(-1.5deg); } /* tilt one way */
+.skincity .tile:nth-child(even) { transform: rotate(1.5deg); } /* and the other */
+
+/* Steps keep their numbers, since booking really is a sequence */
+.skincity .steps li::before { background: var(--accent); border: 3px solid var(--black); } /* red number disc with black linework */
+.skincity .steps strong { color: var(--black); } /* step names in black */
+
+/* ===== Phone action bar ===== */
+.action-bar { display: none; } /* hidden on bigger screens */
+@media (max-width: 640px) {
+  .skincity .action-bar { display: grid; grid-template-columns: 1.4fr 1fr; position: fixed; left: 0; right: 0; bottom: 0; z-index: 15; border-top: 3px solid var(--black); } /* two buttons edge to edge along the bottom */
+  .skincity .action-bar a { padding: 16px 8px; text-align: center; font-weight: 700; text-decoration: none; color: var(--black); background: var(--accent-light); } /* mustard Directions button */
+  .skincity .action-bar .action-main { background: var(--accent); color: var(--white); border-right: 3px solid var(--black); } /* red Call button */
+  .skincity { padding-bottom: 60px; } /* room so the bar never covers the footer */
+  .skincity .hero .btn-row .btn-primary { display: none; } /* the bottom bar already has the call button */
+  .skincity .tile:nth-child(n) { transform: none; } /* straight tiles on narrow screens so nothing pokes past the edge */
+}
+.skincity .reviews { background: var(--flash); border-top: 3px solid var(--black); } /* reviews sit on the same flash paper, with a black rule above */
+.skincity .steps li, .skincity .artist-card blockquote { color: #3A3222; } /* warm dark text that reads well on the paper */
+.skincity .review::before { color: var(--accent); } /* red stars, since gold vanishes on the yellow paper */
