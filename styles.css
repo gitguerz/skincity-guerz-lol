@@ -78,12 +78,12 @@ h2 { font-size: clamp(42px, 6vw, 76px); }                  /* section headings *
 .sheet-wrap::before { left: 24px; transform: rotate(-4deg); } /* left tape */
 .sheet-wrap::after { right: 24px; transform: rotate(3deg); } /* right tape */
 .sheet-title { margin: 0 0 10px; font: 400 30px var(--sign); display: flex; justify-content: space-between; align-items: baseline; } /* hand-lettered heading */
-.sheet-title span { font: 600 14px var(--body); letter-spacing: .06em; color: #6a5434; } /* small note */
+.sheet-title span { font: 600 14px var(--body); letter-spacing: .06em; color: #4d3a1f; } /* small note */
 .flash-sheet { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; } /* six designs in a row */
 .flash-btn { position: relative; display: grid; justify-items: center; gap: 2px; padding: 6px 2px 4px; background: transparent; border: 0; color: #2a1d10; font: 400 19px var(--sign); cursor: pointer; transition: transform .15s; } /* one design on the sheet */
 .flash-btn canvas { width: 100%; max-width: 86px; aspect-ratio: 1; } /* the drawing */
 .flash-btn:hover { transform: translateY(-3px) rotate(-2deg); } /* lifts like a picked-up card */
-.flash-btn[aria-pressed="true"]::after { content: ""; position: absolute; inset: 0 4px 0; border: 3px solid var(--red); border-radius: 50% 46% 52% 44%; transform: rotate(-6deg); } /* circled in red marker */
+.flash-btn[aria-pressed="true"]::after { content: ""; position: absolute; inset: 0 4px 28px; border: 3px solid var(--red); border-radius: 50% 46% 52% 44%; transform: rotate(-6deg); } /* circled in red marker */
 .control-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; margin-top: 10px; padding-top: 10px; border-top: 1px dashed #a38c62; } /* size and tones */
 .size { display: flex; align-items: center; gap: 10px; font-weight: 700; } /* label + slider */
 .size input { accent-color: var(--red); width: 150px; } /* slider in red */
@@ -111,7 +111,7 @@ h2 { font-size: clamp(42px, 6vw, 76px); }                  /* section headings *
 .crew-card:nth-child(odd) { transform: rotate(-1.2deg); } .crew-card:nth-child(even) { transform: rotate(1deg); } /* pinned a little crooked */
 .crew-card:hover { transform: rotate(0) translateY(-4px); } /* straightens up when you look at it */
 .crew-name { font: 400 38px var(--sign); line-height: 1; } /* artist name */
-.crew-card a { font-weight: 700; color: var(--red); }      /* handle link straight to their work */
+.crew-card a { font-weight: 700; color: #a11412; }      /* handle link straight to their work */
 
 /* ---------- steps ---------- */
 .step-list { list-style: none; counter-reset: step; margin: 40px 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; border-top: 1px solid var(--line); } /* four steps in a row */
@@ -180,3 +180,8 @@ address a { color: var(--mustard); text-decoration: none; } /* phone link */
   .btn, .flash-btn, .crew-card { transition: none; }       /* no animation */
   .flash-btn:hover, .crew-card:hover, .btn:hover { transform: none; } /* no lifts */
 }
+
+/* ---------- accessibility ---------- */
+:focus-visible { outline: 3px solid #111 !important; outline-offset: 3px !important; box-shadow: 0 0 0 3px #fff !important; } /* a two-tone ring, visible on light and dark */
+main:focus { outline: none !important; box-shadow: none !important; } /* the skip link lands here without boxing the page */
+html { scroll-padding-top: 6.5rem; }                          /* the sticky header never covers what has focus */
