@@ -4,17 +4,17 @@
   <meta charset="utf-8">                                                              <!-- text encoding -->
   <meta name="viewport" content="width=device-width, initial-scale=1">                <!-- phone-friendly scaling -->
   <title>Skin City Tattoos &amp; Piercing, New Windsor NY (concept by Guerz)</title> <!-- tab title -->
-  <meta name="description" content="Concept homepage for Skin City Tattoos & Piercing, 287 Windsor Hwy, New Windsor NY. Try flash on your own hand, meet the crew, walk in 2 to 8 PM."> <!-- search snippet -->
+  <meta name="description" content="Tattooing on Windsor Highway since 1992. Walk in any day 2 to 8 PM, try flash on your own hand, or DM an artist. Skin City Tattoos & Piercing, New Windsor NY."> <!-- search snippet -->
   <meta name="robots" content="noindex">                                              <!-- concept only: keep it out of search -->
-  <meta property="og:title" content="Skin City Tattoos & Piercing: try the flash on">  <!-- link preview title -->
+  <meta property="og:title" content="Skin City Tattoos & Piercing: ink since '92">      <!-- link preview title -->
   <meta property="og:image" content="https://skincity.guerz.lol/images/skincity-logo.jpg"> <!-- link preview image, absolute URL -->
   <link rel="icon" href="images/skincity-logo.jpg">                                   <!-- tab icon: the shop's own logo -->
   <link rel="preconnect" href="https://fonts.googleapis.com">                          <!-- warm up the font host -->
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>                 <!-- and the font files -->
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Titan+One&display=swap" rel="stylesheet"> <!-- bubbly display + sturdy body -->
-  <link rel="stylesheet" href="styles.css?v=1">                                        <!-- all styles live here -->
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@400;600;700&family=Pirata+One&display=swap" rel="stylesheet"> <!-- blackletter signs + condensed body -->
+  <link rel="stylesheet" href="styles.css?v=2">                                        <!-- all styles live here -->
   <script type="application/ld+json">
-  {"@context":"https://schema.org","@type":"TattooParlor","name":"Skin City Tattoos & Piercing","telephone":"+1-845-565-7252","foundingDate":"1992","address":{"@type":"PostalAddress","streetAddress":"287 Windsor Hwy","addressLocality":"New Windsor","addressRegion":"NY","postalCode":"12553","addressCountry":"US"},"sameAs":["https://www.instagram.com/originalskincity/","https://www.facebook.com/originalskincity/"]}
+  {"@context":"https://schema.org","@type":"TattooParlor","name":"Skin City Tattoos & Piercing","telephone":"+1-845-565-7252","foundingDate":"1992","address":{"@type":"PostalAddress","streetAddress":"287 Windsor Hwy","addressLocality":"New Windsor","addressRegion":"NY","postalCode":"12553","addressCountry":"US"},"openingHours":"Mo-Su 14:00-20:00","sameAs":["https://www.instagram.com/originalskincity/","https://www.facebook.com/originalskincity/"]}
   </script>                                                                            <!-- business details for search engines -->
 </head>
 <body>
@@ -23,38 +23,42 @@
   <p class="concept">Concept homepage by <a href="https://guerz.lol/websites.html">Guerz</a>. Not Skin City's official site. Every flash design here is drawn in code.</p> <!-- honest banner -->
 
   <header class="top">
-    <a class="brand" href="#main" aria-label="Skin City Tattoos, home">                 <!-- logo links to the top -->
-      <img src="images/skincity-logo.jpg" alt="Skin City logo: a tattooed pig in a red cap and shades, driving" width="64" height="64"> <!-- the shop's own logo -->
+    <a class="brand" href="#main" aria-label="Skin City Tattoos, home">
+      <img src="images/skincity-logo.jpg" alt="Skin City logo: a tattooed pig in a red cap and shades, driving" width="56" height="56"> <!-- the shop's own logo -->
+      <span class="brand-name">Skin City</span>                                       <!-- the name, in sign lettering -->
     </a>
-    <nav class="nav" aria-label="Main">                                                 <!-- page sections -->
+    <nav class="nav" aria-label="Main">
       <a href="#tryon">Try it on</a>
       <a href="#crew">The crew</a>
+      <a href="#faq">Questions</a>
       <a href="#visit">Visit</a>
     </nav>
-    <a class="call" href="tel:+18455657252">Call 845-565-7252</a>                       <!-- one tap to call -->
+    <p class="open-badge" id="open-badge">Walk-ins 2 to 8 PM</p>                    <!-- the script turns this into open or closed -->
+    <a class="call" href="tel:+18455657252">845-565-7252</a>                            <!-- one tap to call -->
   </header>
 
   <main id="main">
-    <!-- HERO: the try-on stage -->
+    <!-- HERO: the shop wall after dark, with the try-on stage -->
     <section class="hero" id="tryon" aria-labelledby="hero-title">
       <div class="hero-copy">
-        <p class="since">New Windsor since 1992</p>                                       <!-- the one fact that matters most -->
-        <h1 id="hero-title">Try the flash on.</h1>                                       <!-- headline -->
-        <p class="lede">Pick a design, then hold up your hand. It goes on the way a real one does: purple stencil first, then the ink.</p> <!-- what to do -->
+        <p class="since">Windsor Highway, since 1992</p>                                 <!-- the fact that matters most -->
+        <h1 id="hero-title">Ink since '92.</h1>                                         <!-- headline -->
+        <p class="lede">Pick something off the wall. Watch the stencil go on, then the ink. Hold up your hand and it lands on you.</p> <!-- what to do -->
         <div class="hero-actions">
-          <button type="button" class="btn btn-ink" id="cam-on">Use my camera</button>    <!-- starts hand tracking -->
-          <button type="button" class="btn btn-ghost" id="cam-off" hidden>Back to the drawn arm</button> <!-- stops it -->
-          <button type="button" class="btn btn-ghost" id="tryon-save">Save my mockup</button> <!-- downloads the stage as a picture -->
+          <button type="button" class="btn btn-red" id="cam-on">Try it on my hand</button> <!-- starts hand tracking -->
+          <button type="button" class="btn btn-line" id="cam-off" hidden>Back to the arm</button> <!-- stops it -->
+          <button type="button" class="btn btn-line" id="tryon-save">Save my mockup</button> <!-- downloads the stage as a picture -->
         </div>
-        <p class="privacy">Your camera stays on your device. Nothing is recorded or uploaded.</p> <!-- privacy promise -->
+        <p class="privacy">Camera stays on your device. Nothing is recorded or uploaded.</p> <!-- privacy promise -->
         <p class="status" id="tryon-status" aria-live="polite"></p>                     <!-- updates as things happen -->
       </div>
 
       <div class="hero-stage">
         <div class="stage-frame">
-          <canvas id="tryon-canvas" aria-label="A forearm with the chosen flash design applied"></canvas> <!-- where the piece is drawn -->
+          <canvas id="tryon-canvas" aria-label="A forearm under a work lamp, with the chosen flash design applied"></canvas> <!-- where the piece is drawn -->
         </div>
-        <div class="controls">
+        <div class="sheet-wrap">
+          <p class="sheet-title">The wall <span>pick one</span></p>                     <!-- label on the flash sheet -->
           <div class="flash-sheet" id="flash-sheet" role="group" aria-label="Flash designs"></div> <!-- buttons are added by the script -->
           <div class="control-row">
             <label class="size" for="tryon-size">Size
@@ -72,17 +76,20 @@
       </div>
     </section>
 
-    <!-- QUICK FACTS: three stickers -->
-    <section class="strip" aria-label="Quick facts">
-      <p class="sticker sticker-blue">Walk in any day, 2 to 8 PM</p>
-      <p class="sticker sticker-red">Tattoos and piercing</p>
-      <p class="sticker sticker-sun">287 Windsor Hwy</p>
+    <!-- THE PROMISE: what makes this shop easy, set against how other shops book -->
+    <section class="promise" aria-labelledby="promise-title">
+      <h2 id="promise-title">No email chain. No deposit form. Walk in.</h2>
+      <div class="promise-grid">
+        <div><strong>2 to 8 PM</strong><p>Every day. Come in, talk it through, get priced on the spot.</p></div>
+        <div><strong>34 years</strong><p>Tattooing on Windsor Highway since 1992, through every trend in between.</p></div>
+        <div><strong>Ink + steel</strong><p>Custom tattoos, flash, and professional piercing under one roof.</p></div>
+      </div>
     </section>
 
-    <!-- CREW: message an artist directly -->
+    <!-- CREW -->
     <section class="crew" id="crew" aria-labelledby="crew-title">
-      <h2 id="crew-title">Message an artist directly.</h2>
-      <p class="section-lede">The shop's own advice: stop in for pricing, or DM any of the crew on Instagram.</p>
+      <h2 id="crew-title">The crew.</h2>
+      <p class="section-lede">The shop's own advice: stop in for pricing, or message any of the crew on Instagram. Tap a name to go straight to their work.</p>
       <ul class="crew-list">
         <li class="crew-card"><span class="crew-name">Tony</span><a href="https://www.instagram.com/skincitytony/">@skincitytony</a></li>
         <li class="crew-card"><span class="crew-name">Chad Grimm</span><a href="https://www.instagram.com/scchadgrimm/">@scchadgrimm</a></li>
@@ -93,22 +100,22 @@
 
     <!-- HOW IT GOES: a real sequence, so it's numbered -->
     <section class="steps" aria-labelledby="steps-title">
-      <h2 id="steps-title">How a piece happens here.</h2>
+      <h2 id="steps-title">How a piece happens.</h2>
       <ol class="step-list">
-        <li><h3>Stop in or DM</h3><p>Any day from 2 to 8. Tell them the size, the spot and the idea.</p></li>
-        <li><h3>Bring references</h3><p>Photos, sketches, a flash sheet you liked. Your artist draws it to fit you.</p></li>
-        <li><h3>Stencil goes on</h3><p>The purple lines you saw up top. Move it until it sits right.</p></li>
-        <li><h3>Sit, then heal it right</h3><p>Follow your artist's aftercare and it stays sharp for decades.</p></li>
+        <li><h3>Walk in or DM</h3><p>Any day from 2 to 8. Bring the size, the spot and the idea.</p></li>
+        <li><h3>Get it drawn</h3><p>Photos, sketches, a mockup you saved up top. Your artist fits it to you.</p></li>
+        <li><h3>Stencil on</h3><p>Purple lines first. Move it until it sits right, then the needle.</p></li>
+        <li><h3>Heal it right</h3><p>Your artist walks you through aftercare before you leave.</p></li>
       </ol>
     </section>
 
-    <!-- PROOF: numbers and words from customers -->
+    <!-- PROOF -->
     <section class="proof" aria-labelledby="proof-title">
-      <h2 id="proof-title" class="visually-hidden">What customers say</h2>
+      <h2 id="proof-title">People keep coming back.</h2>
       <ul class="numbers">
-        <li><strong>1992</strong><span>tattooing in New Windsor</span></li>
         <li><strong>4.6</strong><span>on Google, 148 reviews</span></li>
         <li><strong>96%</strong><span>recommend on Facebook, 507 reviews</span></li>
+        <li><strong>4.2K</strong><span>Facebook followers</span></li>
       </ul>
       <div class="quotes">
         <blockquote><p>"25 years of satisfaction is hard to summarize in a few words. Stop by and see for yourself how much talent is in this studio."</p><cite>Google review</cite></blockquote>
@@ -117,34 +124,42 @@
       </div>
     </section>
 
+    <!-- FAQ: the questions people search before choosing a shop -->
+    <section class="faq" id="faq" aria-labelledby="faq-title">
+      <h2 id="faq-title">Before you come in.</h2>
+      <details><summary>Do I need an appointment?</summary><p>No. Walk in any day between 2 and 8 PM. If you'd rather plan ahead, message an artist on Instagram.</p></details>
+      <details><summary>How much will it cost?</summary><p>It depends on size, detail and placement, so the shop prices every piece in person. Stop in and you'll know before anything starts.</p></details>
+      <details><summary>How old do I have to be?</summary><p>New York law says 18 or older for tattoos, and you'll need a photo ID. Ask the shop about piercing for anyone under 18.</p></details>
+      <details><summary>Can I bring my own design?</summary><p>Yes. Bring photos, a sketch, or the mockup you saved from this page. Your artist will redraw it to fit you.</p></details>
+      <details><summary>Do you do piercing too?</summary><p>Yes. The shop's Facebook lists ear and nostril piercing, and reviews mention septum and navel piercings that healed beautifully.</p></details>
+    </section>
+
     <!-- VISIT -->
     <section class="visit" id="visit" aria-labelledby="visit-title">
-      <h2 id="visit-title">Come through.</h2>
-      <div class="visit-grid">
+      <div class="visit-info">
+        <h2 id="visit-title">Come through.</h2>
         <address>
           <span>287 Windsor Hwy</span>
           <span>New Windsor, NY 12553</span>
           <a href="tel:+18455657252">845-565-7252</a>
         </address>
-        <div class="hours">
-          <p><strong>Walk-ins any day, 2 to 8 PM.</strong></p>
-          <p>Holiday hours can change, so call ahead.</p>
-        </div>
+        <p class="hours"><strong>Walk-ins any day, 2 to 8 PM.</strong> Holiday hours can change, so call ahead.</p>
         <div class="visit-actions">
-          <a class="btn btn-ink" href="https://www.google.com/maps/search/?api=1&amp;query=Skin+City+Tattoo+287+Windsor+Hwy+New+Windsor+NY">Get directions</a>
-          <a class="btn btn-ghost" href="https://www.instagram.com/originalskincity/">Instagram</a>
-          <a class="btn btn-ghost" href="https://www.facebook.com/originalskincity/">Facebook</a>
+          <a class="btn btn-red" href="https://www.google.com/maps/search/?api=1&amp;query=Skin+City+Tattoo+287+Windsor+Hwy+New+Windsor+NY">Get directions</a>
+          <a class="btn btn-line" href="https://www.instagram.com/originalskincity/">Instagram</a>
+          <a class="btn btn-line" href="https://www.facebook.com/originalskincity/">Facebook</a>
         </div>
       </div>
+      <iframe class="map" title="Map to Skin City Tattoos, 287 Windsor Hwy" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=Skin+City+Tattoo,+287+Windsor+Hwy,+New+Windsor,+NY+12553&amp;output=embed"></iframe> <!-- live map -->
     </section>
   </main>
 
   <footer class="foot">
     <p>Skin City Tattoos &amp; Piercing, New Windsor, NY. Logo belongs to Skin City.</p>
-    <p>Concept by <a href="https://guerz.lol/websites.html">Guerz</a>, December 2026. Flash designs drawn in code; hand tracking runs on your device.</p>
+    <p>Concept by <a href="https://guerz.lol/websites.html">Guerz</a>, December 2026. Flash drawn in code; hand tracking runs on your device.</p>
   </footer>
 
   <video id="cam" playsinline muted></video>                                          <!-- camera feed, hidden; the canvas shows it -->
-  <script type="module" src="js/tryon.js?v=1"></script>                               <!-- the try-on stage -->
+  <script type="module" src="js/tryon.js?v=2"></script>                               <!-- the try-on stage -->
 </body>
 </html>

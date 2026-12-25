@@ -79,6 +79,9 @@ tones.addEventListener('click', (e) => {                           // skin tone 
 addEventListener('pointermove', (e) => {                           // anywhere on the page
   state.tilt.x = e.clientX / innerWidth - 0.5;                     // -0.5 left to 0.5 right
   state.tilt.y = e.clientY / innerHeight - 0.5;                    // -0.5 top to 0.5 bottom
+  if (reduced) return;                                             // keep the hero light still if motion is reduced
+  document.documentElement.style.setProperty('--lx', `${e.clientX}px`); // the hero's lamp follows the cursor (x)
+  document.documentElement.style.setProperty('--ly', `${e.clientY}px`); // and (y)
 });
 addEventListener('deviceorientation', (e) => {                     // phones and tablets
   if (e.gamma == null) return;                                     // no sensor data
@@ -175,6 +178,13 @@ function drawArm(W, H, art) {
   const angle = (-24 + state.smooth.x * 10) * Math.PI / 180;       // arm runs on a diagonal, tilts with input
   const cx = W * (0.5 + state.smooth.x * 0.04);                    // center drifts a little
   const cy = H * (0.54 + state.smooth.y * 0.04);                   // same for height
+  const lx = W * (0.5 + state.smooth.x * 0.9), ly = H * (0.35 + state.smooth.y * 0.7); // where the work lamp points
+  const bg = ctx.createRadialGradient(lx, ly, 0, lx, ly, Math.max(W, H) * 0.75); // warm pool of light on the bench
+  bg.addColorStop(0, '#4a3a2a');                                   // lit wood
+  bg.addColorStop(0.45, '#221a14');                                // falling off
+  bg.addColorStop(1, '#0c0a08');                                   // dark corners
+  ctx.fillStyle = bg;                                              // use it
+  ctx.fillRect(0, 0, W, H);                                        // paint the bench
   const len = Math.hypot(W, H) * 1.2;                              // long enough to run off both edges
   const wA = H * 0.42, wB = H * 0.32;                              // elbow end wider than wrist end
   ctx.save();                                                      // isolate the arm transform
@@ -182,7 +192,7 @@ function drawArm(W, H, art) {
   ctx.rotate(angle);                                               // lay it on the diagonal
   const grad = ctx.createLinearGradient(0, -wA / 2, 0, wA / 2);    // shade across the arm's width
   grad.addColorStop(0, shade(state.tone, -0.22));                  // top edge in shadow
-  grad.addColorStop(0.35, shade(state.tone, 0.08));                // highlight where light hits
+  grad.addColorStop(0.35, shade(state.tone, -0.02));               // where the light hits
   grad.addColorStop(1, shade(state.tone, -0.3));                   // underside darker
   ctx.fillStyle = grad;                                            // use the shading
   ctx.beginPath();                                                 // the arm outline
@@ -193,11 +203,11 @@ function drawArm(W, H, art) {
   ctx.closePath();                                                 // seal it
   ctx.fill();                                                      // paint the arm
   ctx.lineWidth = 3 * dpr;                                         // sticker-style outline
-  ctx.strokeStyle = '#111';                                        // black
+  ctx.strokeStyle = 'rgba(0,0,0,0.6)';                             // soft edge, not a cartoon outline
   ctx.stroke();                                                    // outline the arm
   ctx.save();                                                      // isolate the shine
   ctx.clip();                                                      // keep the shine inside the arm
-  ctx.strokeStyle = 'rgba(255,255,255,0.18)';                      // soft light along the top of the arm
+  ctx.strokeStyle = 'rgba(255,235,210,0.07)';                      // faint light along the top of the arm
   ctx.lineWidth = H * 0.05;                                        // a wide, faint band
   ctx.beginPath();                                                 // the shine line
   ctx.moveTo(-len / 2, -wA * 0.22);                                // starts near the elbow
@@ -205,13 +215,20 @@ function drawArm(W, H, art) {
   ctx.stroke();                                                    // draw it
   ctx.restore();                                                   // end the clip
   if (art) {                                                       // the piece sits mid-forearm
-    const size = wB * 1.4 * state.size;                            // scaled to the arm
+    const size = wB * 1.75 * state.size;                            // scaled to the arm
     ctx.rotate(-angle * 0.6);                                      // turn it mostly upright so it reads like a photo of a real piece
     ctx.globalCompositeOperation = 'multiply';                     // ink sits in the skin, not on top
     ctx.globalAlpha = 0.94;                                        // a touch of skin shows through
     ctx.drawImage(art, -size / 2, -size / 2 - wA * 0.02, size, size); // place it
   }
   ctx.restore();                                                   // undo the arm transform
+  const lamp = ctx.createRadialGradient(lx, ly, 0, lx, ly, Math.max(W, H) * 0.6); // the lamp light falling across the arm
+  lamp.addColorStop(0, 'rgba(255,214,160,0.28)');                  // warm and bright where it points
+  lamp.addColorStop(1, 'rgba(0,0,0,0.55)');                        // shadow toward the edges
+  ctx.globalCompositeOperation = 'soft-light';                     // light the arm without washing out the ink
+  ctx.fillStyle = lamp;                                            // use it
+  ctx.fillRect(0, 0, W, H);                                        // over everything
+  ctx.globalCompositeOperation = 'source-over';                    // back to normal
 }
 
 function drawCamera(now, W, H, art) {
@@ -268,3 +285,16 @@ function shade(hex, amt) {                                         // lighten (+
   const r = f(n >> 16), g = f((n >> 8) & 255), b = f(n & 255);     // each channel
   return `rgb(${r},${g},${b})`;                                    // CSS color
 }
+
+// ---------- open-now badge in the header ----------
+// The shop's own Facebook says walk-ins any day, 2 to 8 PM. Times are New York time.
+const badge = document.getElementById('open-badge');                // the badge element
+function updateBadge() {
+  const ny = new Date(new Date().toLocaleString('en-US', { timeZone: 'America/New_York' })); // the clock in New Windsor
+  const h = ny.getHours() + ny.getMinutes() / 60;                  // hours as a decimal, e.g. 14.5
+  const open = h >= 14 && h < 20;                                  // 2 PM to 8 PM
+  badge.textContent = open ? 'Open now until 8 PM' : (h < 14 ? 'Opens today at 2 PM' : 'Opens tomorrow at 2 PM'); // plain words
+  badge.classList.toggle('is-open', open);                         // green dot when open
+}
+updateBadge();                                                     // set it now
+setInterval(updateBadge, 60000);                                   // and check every minute
