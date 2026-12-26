@@ -29,6 +29,8 @@ const state = {
   lostAt: 0,                                                       // when the hand was last seen
 };
 let tracker = null;                                                // MediaPipe hand tracker, loaded on demand
+let activeStream = null;                                           // live camera stream handle for instant shutoff
+let camSession = 0;                                                // cancel token if user clicks off during init
 let dpr = 1;                                                       // device pixel ratio
 
 // ---------- flash sheet buttons ----------
@@ -77,9 +79,9 @@ tones.addEventListener('click', (e) => {                           // skin tone 
 
 // ---------- mouse and phone tilt for the drawn arm ----------
 addEventListener('pointermove', (e) => {                           // anywhere on the page
+  if (reduced || document.body.classList.contains('motion-paused')) return;
   state.tilt.x = e.clientX / innerWidth - 0.5;                     // -0.5 left to 0.5 right
   state.tilt.y = e.clientY / innerHeight - 0.5;                    // -0.5 top to 0.5 bottom
-  if (reduced) return;                                             // keep the hero light still if motion is reduced
   document.documentElement.style.setProperty('--lx', `${e.clientX}px`); // the hero's lamp follows the cursor (x)
   document.documentElement.style.setProperty('--ly', `${e.clientY}px`); // and (y)
 });
@@ -89,39 +91,64 @@ addEventListener('deviceorientation', (e) => {                     // phones and
   state.tilt.y = clamp((e.beta - 40) / 80, -0.5, 0.5);             // forward and back, from a normal holding angle
 });
 
-// ---------- camera mode ----------
-camOn.addEventListener('click', startCamera);                      // turn the camera on
-camOff.addEventListener('click', stopCamera);                      // back to the drawn arm
+// ---------- camera mode (instant shutoff + zero data collection) ----------
+camOn.addEventListener('click', startCamera);
+camOff.addEventListener('click', () => {
+  stopCamera();
+  say('Camera off. Back to the drawn arm.');
+});
+addEventListener('pagehide', stopCamera);
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden && (state.camera || activeStream)) stopCamera();
+});
 
 async function startCamera() {
-  camOn.disabled = true;                                           // no double clicks while loading
-  say('Starting the camera…');                                     // let them know
+  const mySession = ++camSession;
+  camOn.disabled = true;
+  camOn.setAttribute('aria-pressed', 'true');
+  say('Starting the camera…');
   try {
-    video.srcObject = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'user', width: 960, height: 720 }, audio: false }); // front camera, no audio
-    await video.play();                                            // start frames
-    if (!tracker) tracker = await loadTracker();                   // load the hand tracker the first time only
-    state.camera = true;                                           // switch modes
-    document.body.classList.add('is-camera');                      // CSS swaps the controls
-    camOff.hidden = false;                                         // show the way back
-    camOn.hidden = true;                                           // hide the start button
-    say('Hold up the back of your hand.');                         // next step
+    const stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'user', width: 960, height: 720 }, audio: false });
+    if (mySession !== camSession) {
+      stream.getTracks().forEach((t) => { t.enabled = false; t.stop(); });
+      return;
+    }
+    activeStream = stream;
+    video.srcObject = stream;
+    await video.play();
+    if (!tracker) tracker = await loadTracker();
+    if (mySession !== camSession) {
+      stopCamera();
+      return;
+    }
+    state.camera = true;
+    document.body.classList.add('is-camera');
+    camOff.hidden = false;
+    camOn.hidden = true;
+    say('Hold up the back of your hand.');
   } catch (err) {
-    say('The camera did not start. The drawn arm still works.');   // plain-language fallback
-    stopCamera();                                                  // clean up anything half-started
+    say('The camera did not start. The drawn arm still works.');
+    stopCamera();
   } finally {
-    camOn.disabled = false;                                        // usable again
+    camOn.disabled = false;
   }
 }
 
 function stopCamera() {
-  const stream = video.srcObject;                                  // current stream, if any
-  if (stream) stream.getTracks().forEach((t) => t.stop());         // release the camera light
-  video.srcObject = null;                                          // detach
-  state.camera = false;                                            // back to drawn mode
-  state.hand = null;                                               // forget the hand
-  document.body.classList.remove('is-camera');                     // CSS swaps controls back
-  camOff.hidden = true;                                            // hide the way back
-  camOn.hidden = false;                                            // show the start button
+  camSession++;
+  const streams = new Set([activeStream, video.srcObject].filter(Boolean));
+  for (const s of streams) {
+    s.getTracks().forEach((t) => { t.enabled = false; t.stop(); });
+  }
+  activeStream = null;
+  try { video.pause(); } catch (_) {}
+  video.srcObject = null;
+  state.camera = false;
+  state.hand = null;
+  document.body.classList.remove('is-camera');
+  camOff.hidden = true;
+  camOn.hidden = false;
+  camOn.setAttribute('aria-pressed', 'false');
 }
 
 async function loadTracker() {                                     // MediaPipe Hand Landmarker
@@ -286,15 +313,40 @@ function shade(hex, amt) {                                         // lighten (+
   return `rgb(${r},${g},${b})`;                                    // CSS color
 }
 
-// ---------- open-now badge in the header ----------
+// ---------- open-now badges (desktop + mobile drawer) ----------
 // The shop's own Facebook says walk-ins any day, 2 to 8 PM. Times are New York time.
-const badge = document.getElementById('open-badge');                // the badge element
+const badges = document.querySelectorAll('[data-open-badge]');
 function updateBadge() {
-  const ny = new Date(new Date().toLocaleString('en-US', { timeZone: 'America/New_York' })); // the clock in New Windsor
-  const h = ny.getHours() + ny.getMinutes() / 60;                  // hours as a decimal, e.g. 14.5
-  const open = h >= 14 && h < 20;                                  // 2 PM to 8 PM
-  badge.textContent = open ? 'Open now until 8 PM' : (h < 14 ? 'Opens today at 2 PM' : 'Opens tomorrow at 2 PM'); // plain words
-  badge.classList.toggle('is-open', open);                         // green dot when open
+  const ny = new Date(new Date().toLocaleString('en-US', { timeZone: 'America/New_York' }));
+  const h = ny.getHours() + ny.getMinutes() / 60;
+  const open = h >= 14 && h < 20;
+  const label = open ? 'Open now until 8 PM' : (h < 14 ? 'Opens today at 2 PM' : 'Opens tomorrow at 2 PM');
+  for (const b of badges) {
+    b.textContent = label;
+    b.classList.toggle('is-open', open);
+  }
 }
-updateBadge();                                                     // set it now
-setInterval(updateBadge, 60000);                                   // and check every minute
+updateBadge();
+setInterval(updateBadge, 60000);
+
+// ---------- accessible mobile menu disclosure ----------
+const menuBtn = document.getElementById('menu-btn');
+const mobileDrawer = document.getElementById('mobile-drawer');
+if (menuBtn && mobileDrawer) {
+  const setMenuOpen = (open) => {
+    menuBtn.setAttribute('aria-expanded', String(open));
+    mobileDrawer.hidden = !open;
+  };
+  menuBtn.addEventListener('click', () => {
+    setMenuOpen(menuBtn.getAttribute('aria-expanded') !== 'true');
+  });
+  mobileDrawer.addEventListener('click', (e) => {
+    if (e.target.closest('a')) setMenuOpen(false);
+  });
+  addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && menuBtn.getAttribute('aria-expanded') === 'true') {
+      setMenuOpen(false);
+      menuBtn.focus();
+    }
+  });
+}

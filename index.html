@@ -9,8 +9,8 @@
   <link rel="icon" href="images/skincity-logo.jpg">                                   <!-- tab icon: the shop's own logo -->
   <link rel="preconnect" href="https://fonts.googleapis.com">                          <!-- warm up the font host -->
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>                 <!-- and the font files -->
-  <link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@400;600;700&family=Pirata+One&display=swap" rel="stylesheet"> <!-- blackletter signs + condensed body -->
-  <link rel="stylesheet" href="styles.css?v=20261225c">                                        <!-- all styles live here -->
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Pirata+One&family=Space+Grotesk:wght@400;600;700&display=swap" rel="stylesheet"> <!-- blackletter signs + condensed body -->
+  <link rel="stylesheet" href="styles.css?v=20261226a">                                        <!-- all styles live here -->
   <script type="application/ld+json">
   {"@context":"https://schema.org","@type":"TattooParlor","name":"Skin City Tattoos & Piercing", "description": "Tattoos and piercing on Windsor Highway in New Windsor, NY since 1992. Walk in any day, 2 to 8 PM, try flash on your own hand, or DM an artist.", "image": "https://skincity.guerz.lol/images/og.jpg", "url": "https://skincity.guerz.lol/","telephone":"+1-845-565-7252","foundingDate":"1992","address":{"@type":"PostalAddress","streetAddress":"287 Windsor Hwy","addressLocality":"New Windsor","addressRegion":"NY","postalCode":"12553","addressCountry":"US"},"openingHours":"Mo-Su 14:00-20:00","sameAs":["https://www.instagram.com/originalskincity/","https://www.facebook.com/originalskincity/"]}
   </script>                                                                            <!-- business details for search engines -->
@@ -25,38 +25,59 @@
   <meta name="twitter:card" content="summary_large_image">     <!-- big picture on X -->
 </head>
 <body>
-  <a class="skip" href="#main">Skip to content</a>                                     <!-- keyboard users jump past the header -->
+  <canvas id="splat-bg" aria-hidden="true"></canvas>
+  <a class="skip" href="#main">Skip to content</a>
 
-  <aside aria-label="About this concept"><p class="concept">Concept homepage by <a href="https://guerz.lol/websites.html">Guerz</a>. Not Skin City's official site. Every flash design here is drawn in code.</p></aside> <!-- honest banner -->
+  <aside class="concept-wrap" aria-label="About this concept"><p class="concept">Concept homepage by <a href="https://guerz.lol/websites.html">Guerz</a>. Not Skin City's official site. Every flash design here is drawn in code.</p></aside> <!-- honest banner -->
 
   <header class="top">
     <a class="brand" href="#main" aria-label="Skin City Tattoos, home">
-      <img src="images/skincity-logo.jpg" alt="Skin City logo: a tattooed pig in a red cap and shades, driving" width="56" height="56"> <!-- the shop's own logo -->
-      <span class="brand-name">Skin City</span>                                       <!-- the name, in sign lettering -->
+      <img src="images/skincity-logo.jpg" alt="Skin City logo: a tattooed pig in a red cap and shades, driving" width="50" height="50">
+      <span class="brand-name">Skin City</span>
     </a>
     <nav class="nav" aria-label="Main">
       <a href="#tryon">Try it on</a>
+      <a href="#services">Ink &amp; steel</a>
       <a href="#crew">The crew</a>
       <a href="#faq">Questions</a>
       <a href="#visit">Visit</a>
     </nav>
-    <p class="open-badge" id="open-badge">Walk-ins 2 to 8 PM</p>                    <!-- the script turns this into open or closed -->
-    <a class="call" href="tel:+18455657252">845-565-7252</a>                            <!-- one tap to call -->
+    <div class="top-controls">
+      <p class="open-badge" data-open-badge>Walk-ins 2 to 8 PM</p>
+      <button type="button" class="motion-toggle" data-motion-toggle aria-pressed="false">Pause motion</button>
+      <a class="call" href="tel:+18455657252">845-565-7252</a>
+      <button type="button" class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="mobile-drawer">Menu</button>
+    </div>
   </header>
+
+  <nav class="mobile-drawer" id="mobile-drawer" aria-label="Mobile navigation" hidden>
+    <div class="mobile-drawer-links">
+      <a href="#tryon">Try it on</a>
+      <a href="#services">Ink &amp; steel</a>
+      <a href="#crew">The crew</a>
+      <a href="#faq">Questions</a>
+      <a href="#visit">Visit</a>
+    </div>
+    <div class="mobile-drawer-meta">
+      <p class="open-badge" data-open-badge>Walk-ins 2 to 8 PM</p>
+      <button type="button" class="motion-toggle" data-motion-toggle aria-pressed="false">Pause motion</button>
+    </div>
+  </nav>
 
   <main id="main" tabindex="-1">
     <!-- HERO: the shop wall after dark, with the try-on stage -->
     <section class="hero" id="tryon" aria-labelledby="hero-title">
       <div class="hero-copy">
-        <p class="since">Windsor Highway, since 1992</p>                                 <!-- the fact that matters most -->
-        <h1 id="hero-title">Ink since '92.</h1>                                         <!-- headline -->
-        <p class="lede">Pick something off the wall. Watch the stencil go on, then the ink. Hold up your hand and it lands on you.</p> <!-- what to do -->
+        <p class="since">Windsor Highway · Est. 1992</p>
+        <h1 id="hero-title">Ink since '92.</h1>
+        <p class="hero-addr"><span>287 Windsor Hwy, New Windsor, NY</span><span>Walk-ins daily 2–8 PM</span></p>
+        <p class="lede">Pick something off the wall. Watch the stencil go on, then the ink. Hold up your hand and it lands on you.</p>
         <div class="hero-actions">
-          <button type="button" class="btn btn-red" id="cam-on">Try it on my hand</button> <!-- starts hand tracking -->
-          <button type="button" class="btn btn-line" id="cam-off" hidden>Back to the arm</button> <!-- stops it -->
-          <button type="button" class="btn btn-line" id="tryon-save">Save my mockup</button> <!-- downloads the stage as a picture -->
+          <button type="button" class="btn btn-red" id="cam-on" aria-pressed="false">Try it on my hand</button>
+          <button type="button" class="btn btn-line" id="cam-off" hidden>Back to the arm</button>
+          <button type="button" class="btn btn-line" id="tryon-save">Save my mockup</button>
         </div>
-        <p class="privacy">Camera stays on your device. Nothing is recorded or uploaded.</p> <!-- privacy promise -->
+        <p class="privacy">No data is collected from your camera—video stays 100% on your device and turns off immediately when you click off.</p>
         <p class="status" id="tryon-status" aria-live="polite"></p>                     <!-- updates as things happen -->
       </div>
 
@@ -65,6 +86,7 @@
           <canvas role="img" id="tryon-canvas" aria-label="A forearm under a work lamp, with the chosen flash design applied"></canvas> <!-- where the piece is drawn -->
         </div>
         <div class="sheet-wrap">
+          <div class="sheet-meta"><span>Flash Sheet No. 01 — Windsor Hwy</span><span>Est. 1992</span></div>
           <p class="sheet-title">The wall <span>pick one</span></p>                     <!-- label on the flash sheet -->
           <div class="flash-sheet" id="flash-sheet" role="group" aria-label="Flash designs"></div> <!-- buttons are added by the script -->
           <div class="control-row">
@@ -93,15 +115,46 @@
       </div>
     </section>
 
+    <!-- SERVICES: Tattoos & Piercing breakdown -->
+    <section class="services" id="services" aria-labelledby="services-title">
+      <p class="eyebrow">Tattoos &amp; Body Piercing</p>
+      <h2 id="services-title">Ink &amp; steel under one roof.</h2>
+      <p class="section-lede">Whether you're pulling classic flash off the wall, planning a multi-session custom piece, or stopping in for a clean piercing, every piece is priced straight with you in person.</p>
+      <div class="service-split">
+        <article class="service-card">
+          <span class="service-tag">01 / Custom &amp; Flash</span>
+          <h3>Tattooing</h3>
+          <p>Traditional flash, custom black-and-grey, color work, and memorial pieces redrawn to fit your placement. Walk in any day 2–8 PM or DM your artist.</p>
+          <ul class="service-specs">
+            <li>Walk-ins daily</li>
+            <li>Custom redraws</li>
+            <li>18+ w/ photo ID</li>
+            <li>Priced in person</li>
+          </ul>
+        </article>
+        <article class="service-card">
+          <span class="service-tag">02 / Professional Steel</span>
+          <h3>Body Piercing</h3>
+          <p>Quick, clean studio piercing with aftercare guidance before you walk out. Stop by during walk-in hours or call ahead for under-18 requirements.</p>
+          <ul class="service-specs">
+            <li>Ear piercing</li>
+            <li>Nostril</li>
+            <li>Septum</li>
+            <li>Navel</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
     <!-- CREW -->
     <section class="crew" id="crew" aria-labelledby="crew-title">
       <h2 id="crew-title">The crew.</h2>
       <p class="section-lede">The shop's own advice: stop in for pricing, or message any of the crew on Instagram. Tap a name to go straight to their work.</p>
       <ul class="crew-list">
-        <li class="crew-card"><span class="crew-name">Tony</span><a href="https://www.instagram.com/skincitytony/">@skincitytony</a></li>
-        <li class="crew-card"><span class="crew-name">Chad Grimm</span><a href="https://www.instagram.com/scchadgrimm/">@scchadgrimm</a></li>
-        <li class="crew-card"><span class="crew-name">Pineapple Pressure</span><a href="https://www.instagram.com/pineapple_pressure/">@pineapple_pressure</a></li>
-        <li class="crew-card"><span class="crew-name">Kyle</span><a href="https://www.instagram.com/painfreekyle/">@painfreekyle</a></li>
+        <li class="crew-card"><span class="crew-station">Station 01</span><span class="crew-name">Tony</span><a href="https://www.instagram.com/skincitytony/">@skincitytony</a></li>
+        <li class="crew-card"><span class="crew-station">Station 02</span><span class="crew-name">Chad Grimm</span><a href="https://www.instagram.com/scchadgrimm/">@scchadgrimm</a></li>
+        <li class="crew-card"><span class="crew-station">Station 03</span><span class="crew-name">Pineapple Pressure</span><a href="https://www.instagram.com/pineapple_pressure/">@pineapple_pressure</a></li>
+        <li class="crew-card"><span class="crew-station">Station 04</span><span class="crew-name">Kyle</span><a href="https://www.instagram.com/painfreekyle/">@painfreekyle</a></li>
       </ul>
     </section>
 
@@ -149,6 +202,7 @@
           <span>287 Windsor Hwy</span>
           <span>New Windsor, NY 12553</span>
           <a href="tel:+18455657252">845-565-7252</a>
+          <a class="visit-email" href="mailto:Originalskincity@gmail.com">Originalskincity@gmail.com</a>
         </address>
         <p class="hours"><strong>Walk-ins any day, 2 to 8 PM.</strong> Holiday hours can change, so call ahead.</p>
         <div class="visit-actions">
@@ -167,6 +221,7 @@
   </footer>
 
   <video id="cam" playsinline muted aria-hidden="true" tabindex="-1"></video>                                          <!-- camera feed, hidden; the canvas shows it -->
-  <script type="module" src="js/tryon.js?v=20261225c"></script>                               <!-- the try-on stage -->
+  <script type="module" src="js/splat-parlor.js?v=20261226a"></script>
+  <script type="module" src="js/tryon.js?v=20261226a"></script>                               <!-- the try-on stage -->
 </body>
 </html>
