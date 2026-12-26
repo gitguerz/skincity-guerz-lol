@@ -124,10 +124,10 @@ main:focus { outline: none; box-shadow: none; }
   align-items: center;
   gap: 18px;
   padding: 10px clamp(16px, 4vw, 48px);
-  background: rgba(13, 12, 11, .9);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
+  background: var(--wall);
   border-bottom: 1px solid var(--line);
+  box-shadow: 0 6px 22px rgba(0, 0, 0, .45);
+  transform: translateZ(0);
 }
 .brand {
   display: flex;
